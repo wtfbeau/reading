@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Genius® 3.0 | Unleash Your Brain’s Full Potential</title>
+  <meta name="description" content="Master 10X reading speed, perfect comprehension, and lifelong retention in just 7 days with Reading Genius® 3.0. Trusted by NASA, Fortune 500, and West Point. Start your free training now!" />
+  <meta name="keywords" content="speed reading, Reading Genius, Ed Strachar, comprehension, retention, brain training, accelerated learning, neuroscience" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Reading Genius® 3.0 | 10X Reading Speed & Genius Recall" />
+  <meta property="og:description" content="Transform your mind with Ed Strachar’s neuroscience-backed system. Join 10,000+ students and start free today!" />
+  <meta property="og:image" content="https://www.readinggenius.com/wp-content/uploads/2025/06/ChatGPT-Image-Jun-24-2025-10_59_26-AM-1.webp" />
+  <meta property="og:url" content="https://www.readinggenius.com/" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- AOS for animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-cta': '#FF4D4D', // Vibrant coral for urgency
+            'primary-hover': '#E63C3C',
+            'secondary-dark': '#1A2333', // Deep navy for authority
+            'light-bg': '#F7F7F9', // Soft neutral background
+            'accent-blue': '#0C136F', // Deep blue for trust
+            'highlight-yellow': '#FFD700', // Gold for emphasis
+            'gradient-start': '#FF4D4D',
+            'gradient-end': '#FFD700',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          boxShadow: {
+            'modern-lift': '0 15px 30px -10px rgba(26, 35, 51, 0.2)',
+            'cta-shadow': '0 12px 24px -6px rgba(255, 77, 77, 0.6)',
+            'glow': '0 0 20px rgba(255, 77, 77, 0.4)',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'fade-in-down': 'fade-in-down 0.6s ease-out',
+            'scale-in': 'scale-in 0.5s ease-out',
+            'float': 'float 6s ease-in-out infinite',
+            'gradient-flow': 'gradient-flow 5s linear infinite',
+          },
+          keyframes: {
+            'fade-in-down': {
+              '0%': { opacity: '0', transform: 'translateY(-20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            'scale-in': {
+              '0%': { transform: 'scale(0.95)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            'float': {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            'gradient-flow': {
+              '0%': { 'background-position': '0% 50%' },
+              '100%': { 'background-position': '200% 50%' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Header */
+    #header.scrolled {
+      background-color: theme('colors.secondary-dark');
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Hero Video Background */
+    .video-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.5) contrast(1.2);
+    }
+
+    /* Parallax Effect */
+    .parallax-bg {
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* FAQ Accordion */
+    .faq-item.active .faq-answer {
+      max-height: 800px;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+    }
+    .faq-item.active .faq-toggle-icon {
+      transform: rotate(180deg);
+    }
+    .faq-toggle-icon {
+      transition: transform 0.3s ease;
+    }
+
+    /* Modal Styling */
+    #popup {
+      background-color: rgba(0, 0, 0, 0.9);
+      transition: opacity 0.3s ease-in-out;
+    }
+    .modal-content {
+      animation: scale-in 0.5s ease-out;
+    }
+
+    /* CTA Button Gradient */
+    .cta-button {
+      background: linear-gradient(90deg, #FF4D4D 0%, #FFD700 100%);
+      background-size: 200% 100%;
+      transition: all 0.3s ease;
+    }
+    .cta-button:hover {
+      background-position: 100% 50%;
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px -6px rgba(255, 77, 77, 0.7);
+    }
+
+    /* Card Animations */
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 30px -10px rgba(12, 19, 111, 0.2);
+    }
+
+    /* Progress Bar Animation */
+    .progress-bar {
+      height: 10px;
+      background: linear-gradient(90deg, #FF4D4D, #FFD700, #FF4D4D);
+      background-size: 200% 100%;
+      animation: gradient-flow 5s linear infinite;
+      border-radius: 9999px;
+    }
+
+    /* Testimonial Slider */
+    .testimonial-slider {
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-slide {
+      display: none;
+      transition: opacity 0.5s ease-in-out;
+    }
+    .testimonial-slide.active {
+      display: block;
+    }
+
+    /* Floating Elements */
+    .float-element {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-white text-secondary-dark">
+  <!-- Sticky Header -->
+  <header id="header" class="fixed top-0 left-0 w-full z-50 py-4 bg-transparent transition-all duration-300">
+    <div class="container mx-auto px-4 flex justify-between items-center max-w-7xl">
+      <a href="#" class="text-3xl font-extrabold text-white tracking-tight font-display">Reading Genius® <span class="text-primary-cta">3.0</span></a>
+      <div class="flex items-center gap-6">
+        <a href="#cta-section" class="text-white font-semibold py-2 px-4 rounded-lg hover:text-primary-cta transition duration-300 hidden md:block">Discover More</a>
+        <button onclick="openModal()" class="cta-button text-white font-bold py-3 px-8 rounded-full shadow-cta-shadow transform hover:scale-105 text-lg">Start Free Training</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION: Cinematic & Immersive -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden bg-secondary-dark">
+    <video class="video-background" autoplay loop muted playsinline preload="auto" poster="https://www.readinggenius.com/wp-content/uploads/2025/03/hero-poster.jpg">
+      <source src="https://player.vimeo.com/video/496222625?autoplay=1&loop=1&autopause=0&controls=0&muted=1&background=1&quality=1080p" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-secondary-dark opacity-70 z-0"></div>
+    <div class="relative z-10 text-center px-4 max-w-5xl">
+      <p class="text-xl md:text-2xl font-semibold text-highlight-yellow mb-6 uppercase tracking-widest animate-pulse-slow" data-aos="fade-up">Unleash Your Mind’s Potential</p>
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight mb-8 font-display" data-aos="fade-up" data-aos-delay="200">
+        Read <span class="text-primary-cta">10X Faster</span> with <span class="text-highlight-yellow">Genius-Level</span> Recall
+      </h1>
+      <p class="text-lg md:text-xl text-gray-200 mb-12 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+        Transform your brain in just <strong>7 days</strong> with Ed Strachar’s neuroscience-backed system, trusted by NASA, Fortune 500 leaders, and West Point cadets.
+      </p>
+      <div class="flex justify-center gap-6" data-aos="zoom-in" data-aos-delay="600">
+        <button onclick="openModal()" class="cta-button text-white text-xl font-extrabold py-4 px-12 rounded-xl shadow-cta-shadow">Claim Free Training</button>
+        <a href="#cta-section" class="bg-white text-secondary-dark font-bold py-4 px-12 rounded-xl hover:bg-primary-cta hover:text-white transition duration-300 shadow-modern-lift">Enroll Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. AUTHORITY BAR: Instant Credibility -->
+  <section class="bg-secondary-dark py-10 shadow-2xl">
+    <div class="container mx-auto px-4 max-w-7xl text-center text-gray-300" data-aos="fade-up">
+      <p class="text-base md:text-lg font-medium uppercase tracking-widest mb-6">Trusted by the World’s Best</p>
+      <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+        <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/logo-fortune500.png" alt="Fortune 500" class="h-10 md:h-12 opacity-70 hover:opacity-100 transition duration-300 float-element" />
+        <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/logo-nasa.png" alt="NASA" class="h-10 md:h-12 opacity-70 hover:opacity-100 transition duration-300 float-element" />
+        <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/logo-westpoint.png" alt="West Point" class="h-10 md:h-12 opacity-70 hover:opacity-100 transition duration-300 float-element" />
+        <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/logo-nyweekly.png" alt="NY Weekly" class="h-10 md:h-12 opacity-70 hover:opacity-100 transition duration-300 float-element" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROBLEM & SOLUTION: Emotional Narrative -->
+  <section class="py-28 bg-light-bg">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <p class="text-xl font-bold text-center text-primary-cta mb-6 uppercase tracking-widest" data-aos="fade-down">Your Brain’s Untapped Power</p>
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 font-display" data-aos="fade-down" data-aos-delay="150">
+        Why You’re <span class="text-primary-cta">Stuck</span>—And How to <span class="text-highlight-yellow">Break Free</span>
+      </h2>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <h3 class="text-2xl font-bold mb-4 text-accent-blue">The Subvocalization Barrier</h3>
+          <p class="text-lg text-gray-700 mb-6">
+            You’re reading at the speed of speech (~250 WPM) because you “sound out” words in your head. This subvocalization habit locks your brain in first gear, far below its true potential.
+          </p>
+          <h3 class="text-2xl font-bold mb-4 text-accent-blue">Struggling to Remember?</h3>
+          <p class="text-lg text-gray-700">
+            Slow reading leads to distraction, poor focus, and forgotten details. You waste hours rereading, unable to retain what matters. Reading Genius® unlocks your brain’s ability to read faster and remember forever.
+          </p>
+        </div>
+        <div data-aos="fade-left">
+          <div class="bg-white p-10 rounded-xl shadow-modern-lift border-t-4 border-primary-cta card">
+            <p class="text-2xl font-extrabold text-secondary-dark mb-6">The Reading Genius® Transformation</p>
+            <ul class="space-y-4 text-lg font-medium text-gray-800">
+              <li class="flex items-center"><svg class="w-6 h-6 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 10X Reading Speed (1000+ WPM)</li>
+              <li class="flex items-center"><svg class="w-6 h-6 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Crystal-Clear Comprehension</li>
+              <li class="flex items-center"><svg class="w-6 h-6 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Lifelong Retention</li>
+              <li class="flex items-center"><svg class="w-6 h-6 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Neuroscience-Driven Mastery</li>
+            </ul>
+            <button onclick="openModal()" class="cta-button mt-8 w-full text-white font-bold py-3 px-6 rounded-lg shadow-cta-shadow">Unlock Your Free Training</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- 4. VIDEO DEMO: High-Impact Showcase -->
+  <section class="py-28 bg-white">
+    <div class="container mx-auto px-4 max-w-5xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-secondary-dark font-display" data-aos="fade-up">Witness the Genius in Action</h2>
+      <div class="relative rounded-xl overflow-hidden shadow-modern-lift card" data-aos="zoom-in">
+        <iframe src="https://player.vimeo.com/video/496222625?autoplay=0&loop=1&autopause=0&muted=0" width="100%" height="600" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+      <p class="text-center text-lg text-gray-600 mt-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">See how Ed Strachar’s revolutionary method transforms your reading in minutes.</p>
+    </section>
+
+  <!-- 5. FEATURES: Visually Striking Benefits -->
+  <section class="py-28 bg-light-bg parallax-bg" style="background-image: url('https://www.readinggenius.com/wp-content/uploads/2025/03/brain-bg.jpg');">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-black font-display" data-aos="fade-up">Why Reading Genius® Redefines Learning</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card bg-white bg-opacity-90 p-8 rounded-xl shadow-modern-lift text-center" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/icon-speed.png" alt="Speed Icon" class="w-32 mx-auto mb-6 float-element" />
+          <h3 class="text-2xl font-bold text-accent-blue mb-4">Lightning-Fast Reading</h3>
+          <p class="text-gray-700">Shatter subvocalization to read up to <strong>1000+ WPM</strong>, mastering books and reports in hours.</p>
+        </div>
+        <div class="card bg-white bg-opacity-90 p-8 rounded-xl shadow-modern-lift text-center" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/icon-comprehension.png" alt="Comprehension Icon" class="w-32 mx-auto mb-6 float-element" />
+          <h3 class="text-2xl font-bold text-accent-blue mb-4">Crystal-Clear Understanding</h3>
+          <p class="text-gray-700">Grasp complex material—novels, textbooks, or technical manuals—with unmatched clarity.</p>
+        </div>
+        <div class="card bg-white bg-opacity-90 p-8 rounded-xl shadow-modern-lift text-center" data-aos="fade-up" data-aos-delay="300">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/icon-retention.png" alt="Retention Icon" class="w-32 mx-auto mb-6 float-element" />
+          <h3 class="text-2xl font-bold text-accent-blue mb-4">Lifelong Memory</h3>
+          <p class="text-gray-700">Lock knowledge into long-term memory with advanced neuro-linguistic techniques.</p>
+        </div>
+      </div>
+    </section>
+
+  <!-- 6. HOW IT WORKS: Immersive Journey -->
+  <section class="py-28 bg-white">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-secondary-dark font-display" data-aos="fade-up">Your Journey to Cognitive Mastery</h2>
+      <div class="space-y-16">
+        <div class="card flex flex-col md:flex-row items-center gap-12 bg-light-bg p-10 rounded-xl shadow-modern-lift" data-aos="fade-right">
+          <div class="md:w-1/2"><img src="https://www.readinggenius.com/wp-content/uploads/2025/03/step1-image.png" alt="Step 1" class="w-full rounded-lg shadow-modern-lift" /></div>
+          <div class="md:w-1/2">
+            <h3 class="text-2xl font-bold text-accent-blue mb-4">Step 1: Break Subvocalization</h3>
+            <p class="text-lg text-gray-700">Rewire your brain to read visually, bypassing the slow “inner voice” that limits your speed.</p>
+          </div>
+        </div>
+        <div class="card flex flex-col md:flex-row-reverse items-center gap-12 bg-light-bg p-10 rounded-xl shadow-modern-lift" data-aos="fade-left">
+          <div class="md:w-1/2"><img src="https://www.readinggenius.com/wp-content/uploads/2025/03/step2-image.png" alt="Step 2" class="w-full rounded-lg shadow-modern-lift" /></div>
+          <div class="md:w-1/2">
+            <h3 class="text-2xl font-bold text-accent-blue mb-4">Step 2: Master Mind Mapping</h3>
+            <p class="text-lg text-gray-700">Organize information visually to enhance comprehension and recall effortlessly.</p>
+          </div>
+        </div>
+        <div class="card flex flex-col md:flex-row items-center gap-12 bg-light-bg p-10 rounded-xl shadow-modern-lift" data-aos="fade-right">
+          <div class="md:w-1/2"><img src="https://www.readinggenius.com/wp-content/uploads/2025/03/step3-image.png" alt="Step 3" class="w-full rounded-lg shadow-modern-lift" /></div>
+          <div class="md:w-1/2">
+            <h3 class="text-2xl font-bold text-accent-blue mb-4">Step 3: Neurological Anchoring</h3>
+            <p class="text-lg text-gray-700">Embed knowledge permanently with cutting-edge memory techniques.</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-12" data-aos="zoom-in">
+        <button onclick="openModal()" class="cta-button text-white text-xl font-bold py-4 px-12 rounded-xl shadow-cta-shadow">Start Your Transformation</button>
+      </div>
+    </section>
+
+  <!-- 7. SUCCESS STORIES: Dynamic Slider -->
+  <section class="py-28 bg-light-bg">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-secondary-dark font-display" data-aos="fade-up">Real People, Extraordinary Results</h2>
+      <div class="testimonial-slider relative">
+        <div class="testimonial-slide active card bg-white p-10 rounded-xl shadow-modern-lift text-center" data-aos="fade-up">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/testimonial1.png" alt="Testimonial 1" class="w-36 h-36 rounded-full mx-auto mb-6 float-element" />
+          <p class="text-lg text-gray-700 italic mb-4">"I went from 200 WPM to 800 WPM in two weeks, and I retain everything. This transformed my career!"</p>
+          <h4 class="text-xl font-bold text-accent-blue">Sarah M., Engineer</h4>
+        </div>
+        <div class="testimonial-slide card bg-white p-10 rounded-xl shadow-modern-lift text-center" data-aos="fade-up">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/testimonial2.png" alt="Testimonial 2" class="w-36 h-36 rounded-full mx-auto mb-6 float-element" />
+          <p class="text-lg text-gray-700 italic mb-4">"Reading Genius® made studying effortless. I aced my exams with half the effort!"</p>
+          <h4 class="text-xl font-bold text-accent-blue">James L., Student</h4>
+        </div>
+        <div class="testimonial-slide card bg-white p-10 rounded-xl shadow-modern-lift text-center" data-aos="fade-up">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/testimonial3.png" alt="Testimonial 3" class="w-36 h-36 rounded-full mx-auto mb-6 float-element" />
+          <p class="text-lg text-gray-700 italic mb-4">"As a consultant, I save hours daily on reports. This is a game-changer!"</p>
+          <h4 class="text-xl font-bold text-accent-blue">Dr. Emily R., Consultant</h4>
+        </div>
+      </div>
+      <div class="flex justify-center gap-6 mt-8">
+        <button onclick="prevSlide()" class="text-primary-cta hover:text-primary-hover"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+        <button onclick="nextSlide()" class="text-primary-cta hover:text-primary-hover"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+    </section>
+
+  <!-- 8. ABOUT ED STRACHAR: Compelling Story -->
+  <section class="py-28 bg-white">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-secondary-dark font-display" data-aos="fade-up">Meet Ed Strachar: The Visionary Behind Reading Genius®</h2>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/ed-strachar.png" alt="Ed Strachar" class="w-full rounded-lg shadow-modern-lift" />
+        </div>
+        <div data-aos="fade-left">
+          <p class="text-lg text-gray-700 mb-4">Ed Strachar is a global pioneer in accelerated learning, with over 30 years empowering elite performers at NASA, Fortune 500 companies, and West Point.</p>
+          <p class="text-lg text-gray-700 mb-4">By blending ancient wisdom with modern neuroscience, Ed’s Reading Genius® system unlocks your brain’s hidden potential, enabling you to read faster, comprehend deeply, and retain forever.</p>
+          <p class="text-lg text-gray-700 font-semibold mb-6">"Ed Strachar’s method is a breakthrough in cognitive performance." – <em>NY Weekly, June 2025</em></p>
+          <button onclick="openModal()" class="cta-button text-white font-bold py-3 px-8 rounded-lg shadow-cta-shadow">Learn with Ed Now</button>
+        </div>
+      </div>
+    </section>
+
+  <!-- 9. BONUSES: High-Value Incentives -->
+  <section class="py-28 bg-light-bg parallax-bg" style="background-image: url('https://www.readinggenius.com/wp-content/uploads/2025/03/bonus-bg.jpg');">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-black font-display" data-aos="fade-up">Exclusive Bonuses Worth $1,497</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card bg-white bg-opacity-90 p-8 rounded-xl shadow-modern-lift text-center" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/bonus1.png" alt="Bonus 1" class="w-32 mx-auto mb-6 float-element" />
+          <h3 class="text-2xl font-bold text-accent-blue mb-4">Focus Mastery Audio ($297)</h3>
+          <p class="text-gray-700">Guided audio sessions to eliminate distractions and sharpen your focus.</p>
+        </div>
+        <div class="card bg-white bg-opacity-90 p-8 rounded-xl shadow-modern-lift text-center" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/bonus2.png" alt="Bonus 2" class="w-32 mx-auto mb-6 float-element" />
+          <h3 class="text-2xl font-bold text-accent-blue mb-4">Speed Reading Toolkit ($499)</h3>
+          <p class="text-gray-700">Advanced exercises to accelerate your reading speed in days.</p>
+        </div>
+        <div class="card bg-white bg-opacity-90 p-8 rounded-xl shadow-modern-lift text-center" data-aos="fade-up" data-aos-delay="300">
+          <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/bonus3.png" alt="Bonus 3" class="w-32 mx-auto mb-6 float-element" />
+          <h3 class="text-2xl font-bold text-accent-blue mb-4">Memory Blueprint ($701)</h3>
+          <p class="text-gray-700">Step-by-step guide to mastering lifelong retention.</p>
+        </div>
+      </div>
+      <div class="text-center mt-12" data-aos="zoom-in">
+        <p class="text-lg text-white mb-4">Claim these bonuses FREE when you enroll today!</p>
+        <a href="#cta-section" class="cta-button text-white text-xl font-bold py-4 px-12 rounded-xl shadow-cta-shadow">Get Your Bonuses</a>
+      </div>
+    </section>
+
+  <!-- 10. GUARANTEE: Risk Reversal -->
+  <section class="py-28 bg-white">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-secondary-dark font-display" data-aos="fade-up">100% Risk-Free with Our 1-Year Guarantee</h2>
+      <div class="flex justify-center mb-8" data-aos="zoom-in">
+        <img src="https://www.readinggenius.com/wp-content/uploads/2025/03/kr-moneyback.png" alt="Money Back Guarantee" class="w-48 float-element" />
+      </div>
+      <p class="text-lg text-gray-700 text-center mb-6 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+        We’re so confident in Reading Genius® 3.0 that we offer a <strong>1-Year Money-Back Guarantee</strong>. Follow the program, and if your reading speed and retention don’t soar, get a full refund—no questions asked.
+      </p>
+      <p class="text-lg text-gray-700 text-center font-semibold" data-aos="fade-up" data-aos-delay="400">Join 10,000+ students who’ve transformed their lives, completely risk-free!</p>
+    </section>
+
+  <!-- 11. INTERACTIVE PROGRESS DEMO -->
+  <section class="py-28 bg-light-bg">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-secondary-dark font-display" data-aos="fade-up">Track Your Genius Journey</h2>
+      <div class="bg-white p-10 rounded-xl shadow-modern-lift card" data-aos="fade-up">
+        <p class="text-lg text-gray-700 mb-6">Watch your reading speed skyrocket with our interactive dashboard:</p>
+        <div class="progress-bar w-full mb-8"></div>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+          <div>
+            <p class="text-2xl font-bold text-accent-blue">Day 1: 250 WPM</p>
+            <p class="text-gray-600">Your starting point—average reading speed.</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-accent-blue">Day 7: 600 WPM</p>
+            <p class="text-gray-600">Significant speed boost with full comprehension.</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-accent-blue">Day 30: 1000+ WPM</p>
+            <p class="text-gray-600">Genius-level mastery with lifelong retention.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- 12. COMMUNITY IMPACT -->
+  <section class="py-28 bg-secondary-dark text-white">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 font-display" data-aos="fade-up">Join a Global Movement</h2>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div data-aos="fade-up" data-aos-delay="100">
+          <p class="text-4xl font-extrabold text-highlight-yellow mb-4">10,000+</p>
+          <p class="text-lg">Students Transformed Worldwide</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <p class="text-4xl font-extrabold text-highlight-yellow mb-4">30+</p>
+          <p class="text-lg">Years of Proven Expertise</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300">
+          <p class="text-4xl font-extrabold text-highlight-yellow mb-4">4.9/5</p>
+          <p class="text-lg">Average Student Rating</p>
+        </div>
+      </div>
+      <div class="text-center mt-12" data-aos="zoom-in">
+        <button onclick="openModal()" class="cta-button text-white text-xl font-bold py-4 px-12 rounded-xl shadow-cta-shadow">Join the Movement</button>
+      </div>
+    </section>
+
+  <!-- 13. FAQ SECTION -->
+  <section class="py-28 bg-white">
+    <div class="container mx-auto px-4 max-w-5xl">
+      <h2 class="text-4xl md:text-6xl font-extrabold text-center mb-16 text-secondary-dark font-display" data-aos="fade-up">Your Questions, Answered</h2>
+      <div class="space-y-6">
+        <div class="faq-item bg-light-bg p-6 rounded-lg shadow card" data-aos="fade-up" data-aos-delay="100">
+          <div class="faq-question flex justify-between items-center cursor-pointer" onclick="toggleFAQ(this)">
+            <span class="text-lg font-semibold text-secondary-dark">What makes Reading Genius® different?</span>
+            <svg class="faq-toggle-icon w-6 h-6 text-primary-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+          <div class="faq-answer text-gray-700">
+            <p>Reading Genius® is a holistic system combining speed, comprehension, and retention, backed by neuroscience and neuro-linguistic programming. It’s not just about reading faster—it’s about mastering your mind.</p>
+          </div>
+        </div>
+        <div class="faq-item bg-light-bg p-6 rounded-lg shadow card" data-aos="fade-up" data-aos-delay="200">
+          <div class="faq-question flex justify-between items-center cursor-pointer" onclick="toggleFAQ(this)">
+            <span class="text-lg font-semibold text-secondary-dark">How quickly will I see results?</span>
+            <svg class="faq-toggle-icon w-6 h-6 text-primary-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+          <div class="faq-answer text-gray-700">
+            <p>Most users double their speed in 7 days with 30-60 minutes of daily practice. Full mastery (1000+ WPM) typically takes 30 days.</p>
+          </div>
+        </div>
+        <div class="faq-item bg-light-bg p-6 rounded-lg shadow card" data-aos="fade-up" data-aos-delay="300">
+          <div class="faq-question flex justify-between items-center cursor-pointer" onclick="toggleFAQ(this)">
+            <span class="text-lg font-semibold text-secondary-dark">Is it suitable for all ages?</span>
+            <svg class="faq-toggle-icon w-6 h-6 text-primary-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+          <div class="faq-answer text-gray-700">
+            <p>Yes! From students to professionals to retirees, the program adapts to your starting point and goals.</p>
+          </div>
+        </div>
+        <div class="faq-item bg-light-bg p-6 rounded-lg shadow card" data-aos="fade-up" data-aos-delay="400">
+          <div class="faq-question flex justify-between items-center cursor-pointer" onclick="toggleFAQ(this)">
+            <span class="text-lg font-semibold text-secondary-dark">Do I need special equipment?</span>
+            <svg class="faq-toggle-icon w-6 h-6 text-primary-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+          <div class="faq-answer text-gray-700">
+            <p>No—just a device to access our online platform, videos, and audios. Everything is digital and available 24/7.</p>
+          </div>
+        </div>
+        <div class="faq-item bg-light-bg p-6 rounded-lg shadow card" data-aos="fade-up" data-aos-delay="500">
+          <div class="faq-question flex justify-between items-center cursor-pointer" onclick="toggleFAQ(this)">
+            <span class="text-lg font-semibold text-secondary-dark">Will I lose comprehension at high speeds?</span>
+            <svg class="faq-toggle-icon w-6 h-6 text-primary-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+          <div class="faq-answer text-gray-700">
+            <p>Not at all! Our system trains your brain to process information visually, ensuring you understand and retain more, even at 1000+ WPM.</p>
+          </div>
+        </div>
+        <div class="faq-item bg-light-bg p-6 rounded-lg shadow card" data-aos="fade-up" data-aos-delay="600">
+          <div class="faq-question flex justify-between items-center cursor-pointer" onclick="toggleFAQ(this)">
+            <span class="text-lg font-semibold text-secondary-dark">Can I use this for technical material?</span>
+            <svg class="faq-toggle-icon w-6 h-6 text-primary-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+          <div class="faq-answer text-gray-700">
+            <p>Absolutely. Reading Genius® is designed for all types of content, from novels to dense technical reports, with techniques to master complex material.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- 14. FINAL CTA WITH COUNTDOWN -->
+  <section id="cta-section" class="py-28 bg-secondary-dark text-white">
+    <div class="container mx-auto px-4 max-w-5xl text-center">
+      <span class="inline-block bg-primary-cta text-white text-sm font-semibold py-2 px-4 rounded-full mb-6 animate-pulse-slow" data-aos="fade-up">Only 10 Spots Left This Week!</span>
+      <h2 class="text-4xl md:text-6xl font-extrabold mb-8 font-display" data-aos="fade-up" data-aos-delay="200">Become a Reading Genius Now</h2>
+      <p class="text-lg mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="400">Join 10,000+ students who’ve transformed their lives with Reading Genius® 3.0. Get instant access + $1,497 in bonuses for only <strong>$497</strong>.</p>
+      <div class="flex justify-center space-x-4 mb-8" data-aos="fade-up" data-aos-delay="600">
+        <div class="text-center"><span id="minutes" class="block text-4xl font-extrabold bg-accent-blue text-white p-4 rounded-lg">08</span><span class="text-xs uppercase mt-2 block">Minutes</span></div>
+        <div class="text-center"><span id="seconds" class="block text-4xl font-extrabold bg-accent-blue text-white p-4 rounded-lg">00</span><span class="text-xs uppercase mt-2 block">Seconds</span></div>
+      </div>
+      <div class="progress-bar w-1/2 mx-auto mb-8"></div>
+      <a href="https://readinggenius.net/checkout-readinggenius1" class="cta-button text-white text-xl font-extrabold py-4 px-12 rounded-xl shadow-cta-shadow" data-aos="zoom-in" data-aos-delay="800">Enroll Now – Only $497</a>
+      <p class="mt-6 text-sm text-gray-400">Secure Payment • Instant Access • 1-Year Guarantee • Bonuses Included</p>
+    </div>
+  </section>
+
+  <!-- 15. MODAL POPUP -->
+  <div id="popup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-90" onclick="closeModalOnOutsideClick(event)">
+    <div class="modal-content bg-white p-8 rounded-xl shadow-modern-lift max-w-lg w-full" data-aos-once="true">
+      <div class="flex justify-end">
+        <button onclick="closeModal()" class="text-secondary-dark hover:text-primary-cta text-3xl font-bold transition duration-300">&times;</button>
+      </div>
+      <h2 class="text-3xl font-extrabold text-secondary-dark mb-6 font-display">Claim Your Free Training</h2>
+      <img src="https://www.readinggenius.com/wp-content/uploads/2025/06/ChatGPT-Image-Jun-24-2025-10_59_26-AM-1.webp" alt="Book Cover" class="max-w-xs mx-auto mb-6 float-element" />
+      <p class="text-lg text-gray-600 mb-6">Discover 3 neuroscience-backed hacks to boost your reading speed instantly. Join thousands who’ve started their journey!</p>
+      <iframe src="https://form.jotform.com/241245053158047?isIframe=true&id=241245053158047" style="width: 100%; height: 400px; border: none" title="Free Training Registration Form"></iframe>
+    </div>
+  </div>
+
+  <!-- 16. FOOTER -->
+  <footer class="bg-secondary-dark py-12 text-gray-400 text-center text-sm">
+    <div class="container mx-auto px-4 max-w-7xl">
+      <p class="mb-4 text-lg">Reading Genius® 3.0 | Empowering Minds Worldwide</p>
+      <div class="flex justify-center gap-6 mb-4">
+        <a href="https://www.facebook.com/readinggenius" class="hover:text-primary-cta transition duration-200"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 3.3h1.5V7h-1.5V5.3zm0 2.7h1.5v7.5h-1.5V8zM9 8H7.5v1.5H9v7.5H7.5V9.5H6V8h3zm6 0h-1.5v7.5H15V8z"></path></svg></a>
+        <a href="https://www.twitter.com/readinggenius" class="hover:text-primary-cta transition duration-200"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg></a>
+        <a href="https://www.linkedin.com/company/readinggenius" class="hover:text-primary-cta transition duration-200"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"></path></svg></a>
+      </div>
+      <p>&copy; <span id="current-year"></span> Ed Strachar's Method. All Rights Reserved. |
+        <a href="https://www.readinggenius.com/privacy-policy/" class="hover:text-primary-cta transition duration-200">Privacy Policy</a> |
+        <a href="https://www.readinggenius.com/terms-and-conditions/" class="hover:text-primary-cta transition duration-200">Terms</a> |
+        <a href="https://www.readinggenius.com/disclaimer/" class="hover:text-primary-cta transition duration-200">Disclaimer</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1200, once: true, offset: 100 });
+
+    // Set current year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Modal Functions
+    function openModal() {
+      document.getElementById('popup').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('popup').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeModalOnOutsideClick(event) {
+      if (event.target === document.getElementById('popup')) {
+        closeModal();
+      }
+    }
+
+    // Trigger modal after 8 seconds
+    setTimeout(openModal, 8000);
+
+    // FAQ Toggle
+    function toggleFAQ(element) {
+      const item = element.parentElement;
+      item.classList.toggle('active');
+      const icon = element.querySelector('.faq-toggle-icon');
+      icon.classList.toggle('rotate-180');
+    }
+
+    // Header Scroll Effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Testimonial Slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.testimonial-slide');
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+    }
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+    setInterval(nextSlide, 5000);
+
+    // Countdown Timer
+    function startCountdown() {
+      let totalSeconds = 480; // 8 minutes
+      function updateTimer() {
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        if (!minutesElement || !secondsElement) return;
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        minutesElement.textContent = String(minutes).padStart(2, '0');
+        secondsElement.textContent = String(seconds).padStart(2, '0');
+        if (totalSeconds <= 0) {
+          clearInterval(timerInterval);
+          minutesElement.textContent = '00';
+          secondsElement.textContent = '00';
+          setTimeout(startCountdown, 5000);
+        } else {
+          totalSeconds--;
+        }
+      }
+      updateTimer();
+      const timerInterval = setInterval(updateTimer, 1000);
+    }
+    window.onload = startCountdown;
+  </script>
+</body>
+</html>
